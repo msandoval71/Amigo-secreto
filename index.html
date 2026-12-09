@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Amigo Secreto</title>
+<meta name="claude:search" content="Juego de amigo secreto familiar. Cada persona elige su nombre, escribe su PIN personal y ve en privado a quién le regala. Parecido a Secret Santa o amigo invisible.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fbf7f2;--card:#fff;--ink:#2b2320;--muted:#7a6d66;--line:#eadfd5;--ac:#c0392b;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1816;--card:#262120;--ink:#f3ebe5;--muted:#a89a92;--line:#3a3230;--ac:#e2574a;--on:#1c1816}}
+:root[data-theme="dark"]{--bg:#1c1816;--card:#262120;--ink:#f3ebe5;--muted:#a89a92;--line:#3a3230;--ac:#e2574a;--on:#1c1816}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:20px 16px}h1{font-size:1.6rem;margin:6px 0 2px}.sub{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}.pin{letter-spacing:.4em;text-align:center;font-size:1.4rem}
+button{font:inherit;border:0;border-radius:10px;padding:12px;background:var(--ac);color:var(--on);font-weight:600;width:100%;margin-top:12px}button.s{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.err{color:var(--ac);margin-top:10px}.rev{text-align:center;padding:18px 6px}.big{font-size:2.2rem;font-weight:800;margin:8px 0}.pill{border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:.85rem;color:var(--muted)}
+</style></head><body><main id="a"></main><script type="application/json" id="d">[{"id":"p0","name":"Jota","family":"Moreno","salt":"ff80aec3d1f06785f3f6031f11659d07","ct":"d07f966c5e336caf27341cde6d4dfccb45df002e8a64350327cbe3f11be129543f1210925a7654f2fb6e9290b301649968c08b17029888fad25e184d1d74b47c54bbd1ae1686ee6a40cf428081f7af3e","tag":"460929bc3dc19166cdbe77827db7aba4"},{"id":"p1","name":"Martha","family":"Moreno","salt":"b217d3c9da3443455760df7068e71789","ct":"d92a48e650dfb53e8a1462e61338b4b083a82ef7d094c3940e8afa684ce4585e24c7ab358558abfeb7eba16e481a59264e74029ab58ffbb361bc152b0252f177921143212cd6d8a9429b8e9ffe81d406","tag":"7ec5c1c6e9fbeff85d881b8387ee02b4"},{"id":"p2","name":"Monita","family":"Monita","salt":"728908847784712bc46637cc03fc36a3","ct":"67843631b859f943e6ed60ff91cb5d5fa86ad6cc52ce174be2203196afe012b685e7e2409b75e92678e2c90539f210c047aa575335980595c4801e31218d9f26a7d84a75f7e11263d59fe5d5f2c9c92d","tag":"cc070b71b0aef675b032150decc91e56"},{"id":"p3","name":"Nena","family":"Nena","salt":"9822801b92b8221c065e6a0fdbdfb250","ct":"1e255485931b8d347e0b32e79ddfaa12f8776b13114d659c00e1b449d8f3927f8e45a476c9acc048d22b5e85e0a82cb6150bc04c2835c6a9fd9b553316a96529f1a105818be328c93fed70e03646dcdb","tag":"f3f34752c6d33f2836b9e9c079787f7a"}]</script><script>
+var D=JSON.parse(document.getElementById('d').textContent),A=document.getElementById('a');
+function e(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function sha256(m){var K=[],H=[],p=[],n=2,i,j;while(p.length<64){for(i=2;i*i<=n;i++)if(n%i==0)break;if(i*i>n)p.push(n);n++}
+for(i=0;i<64;i++){K[i]=Math.floor((Math.cbrt(p[i])%1)*4294967296)>>>0;if(i<8)H[i]=Math.floor((Math.sqrt(p[i])%1)*4294967296)>>>0}
+var l=m.length,t=((l+9+63)>>6)<<6,b=new Uint8Array(t);b.set(m);b[l]=128;var bl=l*8;b[t-4]=bl>>>24;b[t-3]=bl>>>16;b[t-2]=bl>>>8;b[t-1]=bl;
+var w=new Array(64),h=H.slice(),a,c,d,e,f,g,hh,s0,s1,t1,t2,bb;
+function R(x,k){return(x>>>k)|(x<<(32-k))}
+for(var o=0;o<t;o+=64){for(i=0;i<16;i++)w[i]=(b[o+4*i]<<24)|(b[o+4*i+1]<<16)|(b[o+4*i+2]<<8)|b[o+4*i+3];
+for(i=16;i<64;i++){s0=R(w[i-15],7)^R(w[i-15],18)^(w[i-15]>>>3);s1=R(w[i-2],17)^R(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0}
+a=h[0];bb=h[1];c=h[2];d=h[3];e=h[4];f=h[5];g=h[6];hh=h[7];
+for(i=0;i<64;i++){s1=R(e,6)^R(e,11)^R(e,25);t1=(hh+s1+((e&f)^(~e&g))+K[i]+w[i])|0;s0=R(a,2)^R(a,13)^R(a,22);t2=(s0+((a&bb)^(a&c)^(bb&c)))|0;
+hh=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0}
+h[0]=(h[0]+a)|0;h[1]=(h[1]+bb)|0;h[2]=(h[2]+c)|0;h[3]=(h[3]+d)|0;h[4]=(h[4]+e)|0;h[5]=(h[5]+f)|0;h[6]=(h[6]+g)|0;h[7]=(h[7]+hh)|0}
+var r=new Uint8Array(32);for(i=0;i<8;i++){r[4*i]=h[i]>>>24;r[4*i+1]=h[i]>>>16;r[4*i+2]=h[i]>>>8;r[4*i+3]=h[i]}return r}
+function cat(){var n=0,i,x;for(i=0;i<arguments.length;i++)n+=arguments[i].length;var r=new Uint8Array(n),o=0;for(i=0;i<arguments.length;i++){x=arguments[i];r.set(x,o);o+=x.length}return r}
+function B(s){var r=new Uint8Array(s.length);for(var i=0;i<s.length;i++)r[i]=s.charCodeAt(i)&255;return r}
+function hex(a){var s="";for(var i=0;i<a.length;i++)s+=(a[i]<16?"0":"")+a[i].toString(16);return s}
+function unhex(s){var r=new Uint8Array(s.length/2);for(var i=0;i<r.length;i++)r[i]=parseInt(s.substr(2*i,2),16);return r}
+function stretch(pin,salt){var k=sha256(cat(salt,B(pin)));for(var i=0;i<30000;i++)k=sha256(cat(k,salt));return k}
+function ks(k,n){var o=new Uint8Array(n),c=0,p=0,blk,i;while(p<n){blk=sha256(cat(k,B("enc"),B(String(c++))));for(i=0;i<32&&p<n;i++)o[p++]=blk[i]}return o}
+function tag(k,ct){return hex(sha256(cat(k,B("tag"),ct)).subarray(0,16))}
+function xor(a,b){var r=new Uint8Array(a.length);for(var i=0;i<a.length;i++)r[i]=a[i]^b[i];return r}
+function encryptText(pin,saltHex,text){var salt=unhex(saltHex),k=stretch(pin,salt),u=unescape(encodeURIComponent(text));while(u.length<80)u+=" ";var ct=xor(B(u),ks(k,u.length));return{ct:hex(ct),tag:tag(k,ct)}}
+function decryptText(pin,p){var salt=unhex(p.salt),k=stretch(pin,salt),ct=unhex(p.ct);if(tag(k,ct)!==p.tag)return null;var s="",x=xor(ct,ks(k,ct.length));for(var i=0;i<x.length;i++)s+=String.fromCharCode(x[i]);return JSON.parse(decodeURIComponent(escape(s)).replace(/\s+$/,""))}
+
+function form(err){var h='<h1>🎁 Amigo Secreto</h1><p class="sub">Descubre a quién le regalas</p><div class="card"><label>Tu nombre</label><select id="s"><option value="">Selecciona…</option>';
+D.forEach(function(p){h+='<option value="'+e(p.id)+'">'+e(p.name)+'</option>'});
+h+='</select><label>Tu PIN personal (6 dígitos)</label><input id="p" class="pin" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••••">'+(err?'<div class="err">'+e(err)+'</div>':'')+'<button id="b">Revelar</button></div>';A.innerHTML=h;
+document.getElementById('b').onclick=go;document.getElementById('p').onkeydown=function(x){if(x.key==='Enter')go()}}
+function go(){var id=document.getElementById('s').value,pin=document.getElementById('p').value.trim(),p=D.find(function(x){return x.id===id});
+if(!p)return form('Elige tu nombre.');if(!/^[0-9]{6}$/.test(pin))return form('El PIN tiene 6 dígitos.');
+A.innerHTML='<h1>🎁 Amigo Secreto</h1><p class="sub">Verificando…</p>';
+setTimeout(function(){var r=null;try{r=decryptText(pin,p)}catch(x){}
+if(!r)return form('PIN incorrecto. Revísalo e inténtalo otra vez.');
+A.innerHTML='<h1>🎁 Amigo Secreto</h1><div class="card rev"><div class="sub">'+e(p.name)+', tu amigo secreto es</div><div class="big">'+e(r.name)+'</div><span class="pill">Familia '+e(r.family)+'</span><p class="sub" style="margin-top:16px">Guarda el secreto 🤫</p></div><button class="s" id="h">Ocultar</button>';
+document.getElementById('h').onclick=function(){form()}},30)}
+form();
+</script></body></html>
